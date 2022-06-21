@@ -11,4 +11,4 @@ Roar utiliza las técnicas de Collaborative filtering mezclada con Content-based
 
 ### Matrix Factorization
 
-Se escogió la técnica de Matrix Factorization que consiste en: dada una matriz `R` de `n x m` donde `n` es la cantidad de usuarios y `m` la cantidad de posts en el sistema, y en la posición `Ri,j` se encuentra una medida de la interación del usuario `i` con el post `j`, entonces se busca obtener dos vectores `U` y `P` tal que `|U| = n` y `|P| = m` y `U * P = R`
+Se escogió la técnica de Matrix Factorization que consiste en: dada una matriz `R` de `n x m` donde `n` es la cantidad de usuarios y `m` la cantidad de posts en el sistema, y en la posición `Ri,j` se encuentra una medida de la interación del usuario `i` con el post `j`, entonces se busca obtener dos vectores `U` y `P` tal que `|U| = n` y `|P| = m` y que el producto vectorial de los mismos de como resultado una matriz `R'` que cumple `R'i,j = Ri,j` si `Ri,j` no es 0.
