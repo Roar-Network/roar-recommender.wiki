@@ -14,6 +14,11 @@
 
 # Biblioteca `FastText`:
 ###  Una idea popular en el aprendizaje automático moderno es representar palabras por vectores. Estos vectores capturan información oculta sobre un idioma, como analogías de palabras o semántica. También se utiliza para mejorar el rendimiento de los clasificadores de texto.
+### `fastText ` proporciona dos modelos para calcular representaciones de palabras: `skipgram ` y `cbow `(`continuous-b ag-o f-words`).
+###  El modelo `skipgram ` aprende a predecir una palabra objetivo gracias a una palabra cercana. Por otro lado, el modelo `cbow ` predice la palabra objetivo según su contexto. El contexto se representa como una bolsa de las palabras contenidas en una ventana de tamaño fijo alrededor de la palabra de destino.
+### Ilustremos esta diferencia con un ejemplo: dada la frase _"Poets have been mysteriously silent on the subject of cheese"_ y la palabra objetivo _"silent"_, un modelo de `skipgram ` intenta predecir el objetivo utilizando una palabra cercana aleatoria, como _"subject"_ o _"misteriosamente"_. El modelo `cbow` toma todas las palabras en una ventana circundante, como _been_, `misteriosamente`, _on_, _the_, y usa la suma de sus vectores para predecir el objetivo. La siguiente figura resume esta diferencia con otro ejemplo:
+![](img/cbo_vs_skipgram.png)
+
 ### Para entrenar un clasificador de texto, `fastText` tiene la función `train_supervised` que es la que utilizamos. La misma recibe un archivo de texto que contiene una oración de entrenamiento por línea junto con las etiquetas de clasificación. 
 ### Este además permite predecir la clasificación de un mensaje y de forma predeterminada, devuelve solo una etiqueta: la que tiene la mayor probabilidad. También puede predecir más de una etiqueta especificando el parámetro:` predict k`.
 
