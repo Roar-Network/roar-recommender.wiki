@@ -19,4 +19,10 @@ El algoritmo seleccionado se conoce como Neural Matrix Factorization (NeuMF) el 
    <img src="https://miro.medium.com/max/1400/1*CoETyuU36fshduKAfFhCrg.png" width="500"/>
 </div>
 
-El principal inconveniente de este modelo es que cuando la cantidad de usuarios o de elementos a recomendar cambia el modelo no tiene cómo lidear con eso.
+El principal inconveniente de este modelo es que cuando la cantidad de usuarios o de elementos a recomendar cambia el modelo no tiene cómo defenderse con eso. Pues en su representación interna se crean las dos matrices de tamaño `n x latent_factor` y `m x latent_factor`, al cambiar el `n` o `m` la multiplicación de las matrices `U` y `P` no es la nueva matriz `R*` de `n* x m*`.
+
+La solución es reentrenar con los datos nuevos, aunque se proponen soluciones temporales que pueden ser útiles mientras el modelo está en producción y un nuevo algoritmo está siendo entrenado.
+
+### Soluciones intermedias
+
+Una vez un nuevo usuario entra al sistema este debe ingresar a lo sumo cuatro categorías de su preferencia, expresando el orden de las mismas. Si se realiza un clúster de usuarios se puede saber a qué clúster pertenece este nuevo usuario, y por ende a qué usuarios es similar en el modelo. Por tanto, se pudiera sugerir los mismos post que a los usuarios que están en el clúster.
