@@ -52,4 +52,7 @@ Se dividió el dataset en dos grandes conjuntos:
 
 Se realizaron 100 epochs con batch de tamaño 512 y 1024, se hicieron checkpoints cada 10 epochs. El entrenamiento de la red se realizó en Google Colab para agilizar el mismo utilizando los pocos recursos de GPU que están a disposición en las cuentas free. Se utilizó la métrica de MeanSquaredLogaritmicError para conocer cuánto se está equivocando el algoritmo y se obtuvo un error en el entrenamiento de 0.38 en promedio, mientras en el conjunto de prueba se tuvo 0.4135 aproximadamente.
 
+### Recomendación utilizando la red NeuMF
+
+En todo momento en la aplicación se conoce cuáles son los post a los que el usuario ha dado feedback, entonces se escoge el complemento de este grupo o una porción del complemento y se pide una valoración a la red, luego se hace un ranking de aquellos con mayor rating y se recomiendan en dicho orden.
 
