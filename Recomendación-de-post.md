@@ -45,4 +45,11 @@ Dado que DBSCAN no tiene un método para nuevos datos, se entrenó un algoritmo 
 
 ## Entrenamiento de la red NeuMF
 
+Se dividió el dataset en dos grandes conjuntos: 
+
+- `train` de tamaño 0.8 del tamaño original, el cual se dividió en un conjunto de validación de tamaño 0.1 del tamaño de `train`.
+- `test` para verificar el entrenamiento final de la red.
+
+Se realizaron 100 epochs con batch de tamaño 512 y 1024, se hicieron checkpoints cada 10 epochs. El entrenamiento de la red se realizó en Google Colab para agilizar el mismo utilizando los pocos recursos de GPU que están a disposición en las cuentas free. Se utilizó la métrica de MeanSquaredLogaritmicError para conocer cuánto se está equivocando el algoritmo y se obtuvo un error en el entrenamiento de 0.38 en promedio, mientras en el conjunto de prueba se tuvo 0.4135 aproximadamente.
+
 
