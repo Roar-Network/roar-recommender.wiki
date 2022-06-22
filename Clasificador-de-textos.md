@@ -17,18 +17,12 @@ Clasificaciones:
 
 Una idea popular en el aprendizaje automático moderno es representar palabras por vectores. Estos vectores capturan información oculta sobre un idioma, como analogías de palabras o semántica. También se utiliza para mejorar el rendimiento de los clasificadores de texto.
 
-`fastText ` proporciona dos modelos para calcular representaciones de palabras: `skipgram ` y `cbow `(`continuous-b ag-o f-words`).
+`fastText ` para el entrenamiento supervisado utiliza `n-grams` como preprocesamiento de textos. Esta representación como `bag-of-words`, o bolsa de palabras, modela un documento como un vector de tamaño `N`, siendo este el tamaño total del vocabulario, es decir, como un conjunto
+sin repeticiones. Dicho vector puede representar la aparición o no de la palabra en el documento, con ceros y unos, o como la frecuencia en cada documento, con cero si no aparece y con un número mayor de cero indicando cuantas ocurrencias tiene. 
+Un `n-grama` es una secuencia de n unidades, pudiendo ser estas palabras, sílabas, letras, etc., las cuales son interpretadas como una única unidad. Si la unidad es la palabra, los tres casos más comunes son los uni-gramas, que hace referencia a una única palabra, y los bi-gramas y tri-gramas, que contienen dos y tres palabras respectivamente. También es común la utilización de esta técnica con n caracteres, lo que permite extraer información semántica de las palabras relacionadas con los prefijos y sufijos.
 
-El modelo `skipgram ` aprende a predecir una palabra objetivo gracias a una palabra cercana. Por otro lado, el modelo `cbow ` predice la palabra objetivo según su contexto. El contexto se representa como una bolsa de las palabras contenidas en una ventana de tamaño fijo alrededor de la palabra de destino.
-
-Ilustremos esta diferencia con un ejemplo: dada la frase _"Poets have been mysteriously silent on the subject of cheese"_ y la palabra objetivo _"silent"_, un modelo de `skipgram ` intenta predecir el objetivo utilizando una palabra cercana aleatoria, como _"subject"_ o _"misteriosamente"_. El modelo `cbow` toma todas las palabras en una ventana circundante, como _been_, `misteriosamente`, _on_, _the_, y usa la suma de sus vectores para predecir el objetivo. La siguiente figura resume esta diferencia con otro ejemplo:
-
-![Distribución de las categorías en el conjunto de datos](https://github.com/Roar-Network/.github/blob/master/img/dataset-category.png)
-
-Para entrenar un clasificador de texto, `fastText` tiene la función `train_supervised` que es la que utilizamos. La misma recibe un archivo de texto que contiene una oración de entrenamiento por línea junto con las etiquetas de clasificación. 
-
-Este además permite predecir la clasificación de un mensaje y de forma predeterminada, devuelve solo una etiqueta: la que tiene la mayor probabilidad. También puede predecir más de una etiqueta especificando el parámetro:` predict k`.
-
+A continuación se muestra cómo funciona la clasificación de textos con `fastText`:
+![](https://github.com/Roar-Network/.github/blob/master/img/descargar.png)
 
 ## Nuestro Clasificador
 Se utilizó un conjunto de datos para entrenar nuestro clasificador. Como se muestra a continuación en el gráfico, los datos estaban desbalanceados. Para ajustar esto se utilizó `stratifield k-fold`  que además de mantener el `k-fold` entre el `train `y el `test`, secciona el conjunto en subconjuntos donde las categorías estén representadas lo más uniforme posible. 
