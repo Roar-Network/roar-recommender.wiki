@@ -25,4 +25,24 @@ La solución es reentrenar con los datos nuevos, aunque se proponen soluciones t
 
 ### Soluciones intermedias
 
-Una vez un nuevo usuario entra al sistema este debe ingresar a lo sumo cuatro categorías de su preferencia, expresando el orden de las mismas. Si se realiza un clúster de usuarios se puede saber a qué clúster pertenece este nuevo usuario, y por ende a qué usuarios es similar en el modelo. Por tanto, se pudiera sugerir los mismos post que a los usuarios que están en el clúster.
+Una vez un nuevo usuario entra al sistema este debe ingresar a lo sumo cuatro categorías de su preferencia, expresando el orden de las mismas. Si se realiza un clúster de usuarios se puede saber a qué clúster pertenece este nuevo usuario, y por ende a qué usuarios es similar en el modelo. Por tanto, se pudieran sugerir los mismos post que a los usuarios que están en el clúster. También pudieran sugerirse los post más populares dentro del clúster y a nivel global.
+
+Una vez un usuario publica un nuevo post este se clasifica en una de las categorías anteriormente mencionada y se pudiera recomendar como sustituta a alguna de las recomendaciones hechas por el modelo con cierta probabilidad. 
+
+Se implementó el clúster de los usuarios utilizando el algoritmo DBSCAN con los siguientes parámetros:
+
+- `eps=0.5`
+- `metric=manhattan`
+- `algorithm=kd_tree`
+
+obteniéndose un total de 39 clúster y algunos usuarios (4) para los cuales el algoritmo no fue capaz de asociarle un clúster. El resultado del algoritmo se muestra a continuación:
+
+<div align="center">
+   <img src="https://github.com/Roar-Network/.github/blob/master/img/output.png" width="500"/>
+</div>
+
+Dado que DBSCAN no tiene un método para nuevos datos, se entrenó un algoritmo SVM para dado un dato nuevo obtener el clúster al que pertenece. Se utilizó una estrategia Stratifield K-fold dado que los datos estaban desbalanceados, esto es que existían clúster con más datos que otros. Se obtuvo un score en promedio en el entrenamiento de 0.9857.
+
+## Entrenamiento de la red NeuMF
+
+
