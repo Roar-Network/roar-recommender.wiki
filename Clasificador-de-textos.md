@@ -25,7 +25,7 @@ A continuación se muestra cómo funciona la clasificación de textos con `fastT
 ![](https://github.com/Roar-Network/.github/blob/master/img/descargar.png)
 
 ## Nuestro Clasificador
-Se utilizó un conjunto de datos para entrenar nuestro clasificador. Como se muestra a continuación en el gráfico, los datos estaban desbalanceados. Para ajustar esto se utilizó `stratifield k-fold`  que además de mantener el `k-fold` entre el `train `y el `test`, secciona el conjunto en subconjuntos donde las categorías estén representadas lo más uniforme posible. 
+Se utilizó un conjunto de datos para entrenar nuestro clasificador. Como se muestra a continuación en el gráfico, los datos estaban desbalanceados. Para solucionar esto en el procesamiento de los datos se utilizó `stratifield k-fold`  que además de mantener el `k-fold` entre el `train `y el `validation`, secciona el conjunto en subconjuntos donde las categorías estén representadas lo más uniforme posible. 
 ![](https://github.com/Roar-Network/.github/blob/master/img/dataset-category.png)
 
 Como `baseline ` se creó a partir del conjunto de datos la probabilidad de que el mensaje fuera de una determinada categoría y a partir de la generación de una variable aleatoria uniforme se seleccionaba dicha categoría.
