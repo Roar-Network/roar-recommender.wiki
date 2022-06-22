@@ -29,7 +29,7 @@ Se utilizó un conjunto de datos para entrenar nuestro clasificador. Como se mue
 ![](https://github.com/Roar-Network/.github/blob/master/img/dataset-category.png)
 
 Como `baseline ` se creó a partir del conjunto de datos la probabilidad de que el mensaje fuera de una determinada categoría y a partir de la generación de una variable aleatoria uniforme se seleccionaba dicha categoría.
-Con este mátodo y el clasificador usado, se consiguió un resultado de 0.61 de precisión.
+Con este mátodo y el clasificador usado, se consiguió un resultado de 0.61 de precisión. Además se probó con otros `baselines` como `Gaussian`, `Naive-Bayes`, `SVM` y los resultados fueron parecidos
 
  
 
