@@ -13,6 +13,8 @@ Roar utiliza las técnicas de Collaborative filtering mezclada con Content-based
 
 Se escogió la técnica de Matrix Factorization que consiste en: dada una matriz `R` de `n x m` donde `n` es la cantidad de usuarios y `m` la cantidad de posts en el sistema, y en la posición `Ri,j` se encuentra una medida de la interación del usuario `i` con el post `j`. Entonces, se busca obtener dos matrices `U` y `P` de menor dimensión tal que el producto de las mismas de como resultado una matriz `R'` que cumple `R'i,j = Ri,j` si `Ri,j` no es 0 y si `Ri,j = 0` entonces `R'i,j` tiene una predicción.
 
-El algoritmo seleccionado se conoce como Neural Matrix Factorization (NeuMF) el cual consiste en un Perceptrón Multicapa y una Generalización de la factorización de matrices. 
+El algoritmo seleccionado se conoce como Neural Matrix Factorization (NeuMF) el cual consiste en un Perceptrón Multicapa y una Generalización de la factorización de matrices. Se ha demostrado que este modelo de red neuronal resuelve el caso general de la factorización de matrices, haciendo la multiplicación de los embeddings obtenidos en la primera capa.
 
-<img src="https://miro.medium.com/max/1400/1*CoETyuU36fshduKAfFhCrg.png" width="500" align="center"/>
+<div align="center">
+   <img src="https://miro.medium.com/max/1400/1*CoETyuU36fshduKAfFhCrg.png" width="500"/>
+</div>
