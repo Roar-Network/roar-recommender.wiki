@@ -18,3 +18,5 @@ El algoritmo seleccionado se conoce como Neural Matrix Factorization (NeuMF) el 
 <div align="center">
    <img src="https://miro.medium.com/max/1400/1*CoETyuU36fshduKAfFhCrg.png" width="500"/>
 </div>
+
+El principal inconveniente de este modelo es que cuando la cantidad de usuarios o de elementos a recomendar cambia el modelo no tiene cómo lidear con eso.
