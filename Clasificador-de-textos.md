@@ -30,9 +30,12 @@ Para entrenar un clasificador de texto, `fastText` tiene la función `train_supe
 Este además permite predecir la clasificación de un mensaje y de forma predeterminada, devuelve solo una etiqueta: la que tiene la mayor probabilidad. También puede predecir más de una etiqueta especificando el parámetro:` predict k`.
 
 
+## Nuestro Clasificador
 Se utilizó un conjunto de datos para entrenar nuestro clasificador. Como se muestra a continuación en el gráfico, los datos estaban desbalanceados. Para ajustar esto se utilizó `stratifield k-fold`  que además de mantener el `k-fold` entre el `train `y el `test`, secciona el conjunto en subconjuntos donde las categorías estén representadas lo más uniforme posible. 
 ![](https://github.com/Roar-Network/.github/blob/master/img/dataset-category.png)
 
 Como `baseline ` se creó a partir del conjunto de datos la probabilidad de que el mensaje fuera de una determinada categoría y a partir de la generación de una variable aleatoria uniforme se seleccionaba dicha categoría.
-Con este mátodo y el clasificador usado, se consiguió un resultado de 0.61 de precisión. 
+Con este mátodo y el clasificador usado, se consiguió un resultado de 0.61 de precisión.
+
+ 
 
